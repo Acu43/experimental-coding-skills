@@ -7,8 +7,8 @@ description: Design and coding rules for writing or reviewing code in ANY langua
 
 Read `rules/core.md` first: 18 language-neutral rules, each marked `[default]` or `[gate]`.
 
-Before code that adds files, follow **Structure first** in `rules/agents.md`: the tree is designed, approved and
-build-enforced before the bodies are written. Three rules decide whether the result is readable at all, so check them before you write a line: **rule 16**,
+Before code that adds files, follow **Design first** in `rules/agents.md` and `rules/design.md`: the tree,
+interfaces and failure model are designed, approved and build-enforced before any body is written. Three rules decide whether the result is readable at all, so check them before you write a line: **rule 16**,
 one job per function or type at one level of abstraction; **rule 17**, a type with an invariant hides its
 representation; and **rule 18**, the directory tree shows the layers and which way they depend. A pile of public structs moved around by free functions is not what "value semantics" means.
 

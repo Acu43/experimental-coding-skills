@@ -22,11 +22,9 @@ HEADING = re.compile(r"^#{1,6} +(.*?)\s*$")
 LINK = re.compile(r"\]\((?!https?:|mailto:)([^)#]*)(#[^)]*)?\)")
 CODE_FENCE = re.compile(r"^```")
 
-
 def docs(root: Path) -> list[Path]:
     """Every markdown file that ships: the root entry points and the rules."""
     return sorted(p for p in root.glob("*.md")) + sorted(root.glob("rules/*.md"))
-
 
 def strip_code(lines: list[str]) -> list[str]:
     """Blank out fenced code blocks so their contents are never parsed as markdown."""
@@ -39,11 +37,9 @@ def strip_code(lines: list[str]) -> list[str]:
             out.append("" if inside else line)
     return out
 
-
 def slug(text: str) -> str:
     text = re.sub(r"[`*_]", "", text).strip().lower()
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
-
 
 def check_numbering(label: str, lines: list[str]) -> list[str]:
     bad, run = [], []
@@ -58,7 +54,6 @@ def check_numbering(label: str, lines: list[str]) -> list[str]:
             run = []
     return bad + verdict(label, run)
 
-
 def verdict(label: str, run: list[tuple[int, int]]) -> list[str]:
     if len(run) < 2:
         return []
@@ -67,7 +62,6 @@ def verdict(label: str, run: list[tuple[int, int]]) -> list[str]:
     if got == want and got[0] == 1:
         return []
     return [f"{label}:{run[0][0]}: numbered list is {got}, expected 1..{len(got)}"]
-
 
 def check_tables(label: str, lines: list[str]) -> list[str]:
     bad, width, start = [], None, 0
@@ -82,7 +76,6 @@ def check_tables(label: str, lines: list[str]) -> list[str]:
         else:
             width = None
     return bad
-
 
 def check_links(label: str, path: Path, lines: list[str], root: Path) -> list[str]:
     anchors = {slug(m.group(1)) for line in lines if (m := HEADING.match(line))}
@@ -101,7 +94,6 @@ def check_links(label: str, path: Path, lines: list[str], root: Path) -> list[st
                 bad.append(f"{label}:{lineno}: anchor {anchor!r} matches no heading")
     return bad
 
-
 def check_coverage(root: Path) -> list[str]:
     """Every core rule must land in every guide, or be marked core-only where it is defined.
 
@@ -109,7 +101,7 @@ def check_coverage(root: Path) -> list[str]:
     heading cannot silently break the mapping the way a separate table of anchors can.
     """
     core = root / "rules" / "core.md"
-    guides = sorted(p for p in root.glob("rules/*.md") if p.name not in ("core.md", "agents.md"))
+    guides = sorted(p for p in root.glob("rules/*.md") if p.name not in ("core.md", "agents.md", "design.md"))
     if not core.exists() or not guides:
         return [f"{core} and at least one guide beside it are required"]
     text = core.read_text(encoding="utf-8")
@@ -125,7 +117,6 @@ def check_coverage(root: Path) -> list[str]:
         for n in sorted(marked - rules):
             bad.append(f"rules/{guide.name}: marked <!-- core:{n} --> but core.md has no rule {n}")
     return bad
-
 
 def main(argv: list[str]) -> int:
     root = Path(argv[argv.index("--root") + 1]) if "--root" in argv else Path(__file__).resolve().parent.parent
@@ -146,7 +137,6 @@ def main(argv: list[str]) -> int:
         total += len(problems)
     print(f"\n{len(docs(root))} document(s) checked, {total} problem(s).")
     return 1 if total else 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))

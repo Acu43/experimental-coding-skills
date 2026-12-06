@@ -11,7 +11,8 @@ Each ends in an artifact, because a phase with no artifact cannot be gated.
 | --- | --- | --- |
 | Intake | outcome + testable acceptance criteria | human |
 | Specification | what changes, what is out of scope | human |
-| Plan | the tree (layers, what each provides and may use), steps, files, risks, test list | human, before any file is touched |
+| Design | tree, interfaces, failure model, test plan ([design.md](design.md)) | human, before any body is written |
+| Plan | steps, files, risks, test list | human, before any file is touched |
 | Implementation | the change and its tests | the deterministic checks |
 | Review | ranked findings, each with evidence | an independent agent |
 | Apply | a fix or a rebuttal per finding | the reviewer who raised them |
@@ -37,12 +38,12 @@ Each ends in an artifact, because a phase with no artifact cannot be gated.
 - Cheapest model that does the step reliably; the expensive one for design, security and final review.
 - The human owns the merge. Review effort moves to boundaries; accountability does not move.
 
-## Structure first
+## Design first
 
 Every task that adds code starts here, and an agent does it without being asked.
 
-1. **Draw the tree before writing code**: folders and files, one line each — what it provides, which layers it
-   may use, which words belong to it. It is part of the plan, and approved with it.
+1. **Write the design before the code** ([design.md](design.md)), scaled to the change: the tree, the
+   interfaces, the failure model, the test plan. Approved before any body is written; then a walking skeleton.
 2. **Name it precisely**: layered, each layer hides the one below, the tree shows the layers, one component per
    file (core rule 18). "Clean code" is not a specification.
 3. **Make the build enforce it**: one build unit per layer with its own include or import root; an upward

@@ -330,11 +330,18 @@ server/           this program: routes, configuration, main
   so an upward or circular dependency fails the build instead of waiting for a reviewer (rule 11, test 1).
 - **The same thing has the same name everywhere** — directory, namespace or package, file and type. A reader
   who learns the name once can find it in any tree, including a second implementation in another language.
+- **Errors are vocabulary too.** Each layer translates the failures of the layer below into its own terms; an
+  `errno` or a socket error surfacing in HTTP code is the same leak as a socket call there.
+- **The core does no I/O.** One outer layer touches files, sockets, the clock and randomness; the layers
+  inside compute and return values (functional core, imperative shell — rule 15). The core's deny list
+  includes the I/O headers and packages, so a stray `fopen` or `net.Dial` fails the check.
+- **One page maps the tree.** `ARCHITECTURE.md` at the root: the purpose, one line per layer, the invariants
+  that hold across layers, where effects live, the decisions. It names, it does not explain code, and it is
+  updated in the same change as the tree it describes.
 - **Every structural rule has a mechanical check.** The build forbids upward dependencies (separate build
   units with separate include or import roots); each public header or module compiles on its own; the
   dependency graph is generated from the build, not drawn by hand; a deny list per layer forbids the
-  dependencies and words it must not use; the public API and ABI are diffed on every change (`abidiff`,
-  `apidiff`). Most ecosystems have a layer checker: ArchUnit (Java), import-linter's *layers* contract (Python),
+  dependencies and words it must not use. Most ecosystems have a layer checker: ArchUnit (Java), import-linter's *layers* contract (Python),
   dependency-cruiser (JavaScript).
 - **Grow the tree with the code, not ahead of it.** One directory is right for a small program; a layer gets
   its own directory when it has its own invariant and a second user. No empty scaffolding (`domain/`,
