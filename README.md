@@ -1,0 +1,49 @@
+# Coding and design rules
+
+Design and coding rules for Claude and for devs. Each line is something you can apply or check.
+Written as instructions, not as a textbook: a rule, then the idiom that implements it.
+
+| Path | What |
+| --- | --- |
+| `SKILL.md` | makes this folder loadable as a Claude Code skill; states precedence |
+| `rules/core.md` | the 18 language-neutral rules, each marked `[default]` or `[gate]` |
+| `rules/go.md` | Go: packages, naming, zero values, interfaces, generics, errors, concurrency, compatibility. Current to Go 1.27 |
+| `rules/cpp.md` | C++: value semantics, no raw loops, type erasure, data structures, concurrency, contracts, exception guarantees |
+| `rules/agents.md` | running coding agents: phases, gates, approval, failure modes |
+| `tools/check_rules.py` | the consistency check: `python3 -I tools/check_rules.py` |
+
+## Using it
+
+- **Claude Code, every project** — `ln -s <this folder> ~/.claude/skills/code-design`, or clone the repository
+  straight into that path. No per-project setup.
+- **Claude Code, one project** — put it at `<project>/.claude/skills/code-design`, or add
+  `@<path>/rules/core.md` to that project's `CLAUDE.md`.
+- **Other agents** (Cursor, Copilot, Codex) — point the tool's rules file at `rules/core.md`, or copy it in as
+  `AGENTS.md`.
+- **Humans** — `rules/core.md` is the shortest complete statement; the two guides are the reference.
+
+Precedence: the project's own rules, then these, then the language's standard canon. Never invention.
+
+A project may fork these into its own skills in its own words. That is deliberate, and the project owns it;
+this repository does not track those copies.
+
+## Keeping it in sync
+
+A rule is written **once** in `rules/core.md`. Each guide lands it in that language's own jargon, so the
+wording differs on purpose and there is nothing to diff textually. Each landing carries an inline
+`<!-- core:7 -->` marker next to the section that implements it; a rule that belongs only in `core.md` is
+marked `<!-- core-only:11 reason -->` where it is defined.
+
+`python3 -I tools/check_rules.py` fails if a core rule has no landing in a guide, if a marker names a rule
+that does not exist, if a numbered rule list has a gap or a repeat, if a table row has the wrong column count,
+or if a relative link is broken or leaves the repository. Run it after every edit. Adding a rule: write it in
+`core.md` → land it in each guide → mark each landing → run the check.
+
+## Publishing
+
+```sh
+git remote add origin git@github.com:<you>/<repo>.git
+git push -u origin main
+```
+
+Anyone can then `git clone <repo> ~/.claude/skills/code-design` and have it active.
