@@ -15,7 +15,10 @@ representation; and **rule 18**, the directory tree shows the layers and which w
 Then `rules/go.md` or `rules/cpp.md` for the language at hand. For any other language apply the core rules
 directly and follow that language's own canon for the idiom — don't invent one.
 
-`rules/agents.md` is for running coding agents, not for writing code.
+While writing, [`rules/contrasts.md`](rules/contrasts.md) shows the median pattern next to what to write
+instead; copy the shape of `examples/kv-cpp` or `examples/kv-go`. To review, use the `quality-review` skill
+(`rules/review.md`). `rules/agents.md` is for running coding agents, not for writing code; `QUALITY.md` says
+why each piece exists.
 
 ## Precedence
 

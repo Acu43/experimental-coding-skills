@@ -20,6 +20,8 @@ include of a layer it does not link fails to compile.
 
 - No layer below `app` does I/O.
 - `session` returns a `codec::reply` for every line, including lines that do not parse; nothing throws.
+- A line of at most 64 KiB gets a reply; a longer line ends the session with an error (exit 1), and no more
+  than 64 KiB of it is ever held.
 - A store failure reaches the caller as a protocol status (`NOT_FOUND`, `FULL`), never as a `store::error`.
 
 ## Decisions

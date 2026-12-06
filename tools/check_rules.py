@@ -101,7 +101,7 @@ def check_coverage(root: Path) -> list[str]:
     heading cannot silently break the mapping the way a separate table of anchors can.
     """
     core = root / "rules" / "core.md"
-    guides = sorted(p for p in root.glob("rules/*.md") if p.name not in ("core.md", "agents.md", "design.md"))
+    guides = sorted(p for p in root.glob("rules/*.md") if p.name not in ("core.md", "agents.md", "design.md", "contrasts.md", "review.md"))
     if not core.exists() or not guides:
         return [f"{core} and at least one guide beside it are required"]
     text = core.read_text(encoding="utf-8")

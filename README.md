@@ -11,7 +11,13 @@ Written as instructions, not as a textbook: a rule, then the idiom that implemen
 | `rules/cpp.md` | C++: value semantics, no raw loops, type erasure, data structures, concurrency, contracts, exception guarantees |
 | `rules/design.md` | design before implementation: what the design contains, walking skeleton, design review |
 | `rules/agents.md` | the agent workflow applied to code: design phase, "Design first", code failure modes |
+| `rules/contrasts.md` | median code next to what we write instead: pairs to recognise while writing |
+| `rules/review.md` | the seven review passes and the report format |
+| `review/` | the `quality-review` skill: runs the passes in `rules/review.md` |
 | `examples/kv-cpp/` | a small C++ project laid out the way the rules ask: copy its shape |
+| `examples/kv-go/` | the same project in Go, with a test that enforces the layers |
+| `hooks/quality-gate.sh` | a `Stop` hook: the agent cannot finish while a project's checks are red |
+| `QUALITY.md` | why each of these exists: what pushes an agent past median code, and the limits of each |
 | `tools/check_rules.py` | the consistency check: `python3 -I tools/check_rules.py` |
 
 ## Using it

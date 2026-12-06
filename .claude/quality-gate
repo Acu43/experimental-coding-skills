@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+#
+# The checks this repository must pass before an agent may stop (run by hooks/quality-gate.sh).
+# Exits 0 only when every check passes. Build output and the Go cache stay in .build/ (gitignored).
+
+cd "$(git rev-parse --show-toplevel)"
+readonly BUILD="$PWD/.build"
+export GOCACHE="$BUILD/go-cache"
+export GOTOOLCHAIN=local
+
+echo "== rule documents"
+python3 -I tools/check_rules.py
+
+echo "== kv-cpp: build with warnings as errors and clang-tidy, then tests"
+cmake -S examples/kv-cpp -B "$BUILD/kv-cpp" -DCMAKE_CXX_COMPILER=clang++-20 -DKV_LINT=ON >/dev/null
+cmake --build "$BUILD/kv-cpp" -j
+ctest --test-dir "$BUILD/kv-cpp" --output-on-failure
+
+echo "== kv-go: format, vet, tests (including the layer test)"
+cd examples/kv-go
+unformatted="$(gofmt -l .)"
+[[ -z "$unformatted" ]] || { echo "gofmt: $unformatted"; exit 1; }
+go vet ./...
+go test ./...
