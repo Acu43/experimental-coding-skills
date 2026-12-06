@@ -10,7 +10,8 @@ Written as instructions, not as a textbook: a rule, then the idiom that implemen
 | `rules/go.md` | Go: packages, naming, zero values, interfaces, generics, errors, concurrency, compatibility. Current to Go 1.27 |
 | `rules/cpp.md` | C++: value semantics, no raw loops, type erasure, data structures, concurrency, contracts, exception guarantees |
 | `rules/design.md` | design before implementation: what the design contains, walking skeleton, design review |
-| `rules/agents.md` | running coding agents: phases, gates, approval, failure modes |
+| `rules/agents.md` | the agent workflow applied to code: design phase, "Design first", code failure modes |
+| `examples/kv-cpp/` | a small C++ project laid out the way the rules ask: copy its shape |
 | `tools/check_rules.py` | the consistency check: `python3 -I tools/check_rules.py` |
 
 ## Using it

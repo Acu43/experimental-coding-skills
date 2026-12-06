@@ -1,0 +1,23 @@
+# The checks from the guide's "What a linter can enforce". Warnings are errors.
+Checks: >
+  -*,
+  bugprone-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  misc-include-cleaner,
+  misc-non-private-member-variables-in-classes,
+  readability-function-size,
+  readability-function-cognitive-complexity,
+  readability-else-after-return,
+  -modernize-use-trailing-return-type,
+  -modernize-use-designated-initializers,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-avoid-magic-numbers
+# modernize-use-designated-initializers is off only because positional test rows read as table columns;
+# in code, designated initializers are the rule.
+WarningsAsErrors: '*'
+CheckOptions:
+  bugprone-unused-return-value.AllowCastToVoid: true
+  misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
+  readability-function-size.LineThreshold: 30
+  readability-function-cognitive-complexity.Threshold: 10
