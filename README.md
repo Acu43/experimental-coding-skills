@@ -1,11 +1,13 @@
-# Coding and design rules
+# Agent workflow and coding rules
 
-Design and coding rules for Claude and for devs. Each line is something you can apply or check.
+How work with agents is phased and reviewed, and the design and coding rules it applies to code. For Claude and
+for devs. Each line is something you can apply or check.
 Written as instructions, not as a textbook: a rule, then the idiom that implements it.
 
 | Path | What |
 | --- | --- |
-| `SKILL.md` | makes this folder loadable as a Claude Code skill; states precedence |
+| `workflow/` | the `agent-workflow` skill: phases, approval, independent review, failure modes. Not only for code |
+| `SKILL.md` | makes this folder loadable as the `code-design` skill; states precedence |
 | `rules/core.md` | the 18 language-neutral rules, each marked `[default]` or `[gate]` |
 | `rules/go.md` | Go: packages, naming, zero values, interfaces, generics, errors, concurrency, compatibility. Current to Go 1.27 |
 | `rules/cpp.md` | C++: value semantics, no raw loops, type erasure, data structures, concurrency, contracts, exception guarantees |
@@ -16,14 +18,31 @@ Written as instructions, not as a textbook: a rule, then the idiom that implemen
 | `review/` | the `quality-review` skill: runs the passes in `rules/review.md` |
 | `examples/kv-cpp/` | a small C++ project laid out the way the rules ask: copy its shape |
 | `examples/kv-go/` | the same project in Go, with a test that enforces the layers |
-| `hooks/quality-gate.sh` | a `Stop` hook: the agent cannot finish while a project's checks are red |
+| `claude/` | your own Claude Code setup, linked into `~/.claude`: the global `CLAUDE.md`, the `quality-reviewer` agent, the quality-gate `Stop` hook |
 | `QUALITY.md` | why each of these exists: what pushes an agent past median code, and the limits of each |
 | `tools/check_rules.py` | the consistency check: `python3 -I tools/check_rules.py` |
 
 ## Using it
 
-- **Claude Code, every project** — `ln -s <this folder> ~/.claude/skills/code-design`, or clone the repository
-  straight into that path. No per-project setup.
+Three skills, each loaded only when its task comes up, and only its `SKILL.md` at first; the files it
+names are read when a step needs them. The global `CLAUDE.md` is the one file read in every session.
+
+```sh
+R=/path/to/this/repo
+ln -s $R            ~/.claude/skills/code-design
+ln -s $R/review     ~/.claude/skills/quality-review
+ln -s $R/workflow   ~/.claude/skills/agent-workflow
+ln -s $R/claude/CLAUDE.md                  ~/.claude/CLAUDE.md
+ln -s $R/claude/agents/quality-reviewer.md ~/.claude/agents/quality-reviewer.md
+ln -s $R/claude/hooks/quality-gate.sh      ~/.claude/hooks/quality-gate.sh
+```
+
+The hook also needs one entry under `hooks.Stop` in `~/.claude/settings.json` (merge it; don't replace the
+file): `{"hooks": [{"type": "command", "command": "~/.claude/hooks/quality-gate.sh", "timeout": 900}]}`.
+A project opts in with an executable `.claude/quality-gate`.
+
+Other ways in:
+
 - **Claude Code, one project** — put it at `<project>/.claude/skills/code-design`, or add
   `@<path>/rules/core.md` to that project's `CLAUDE.md`.
 - **Other agents** (Cursor, Copilot, Codex) — point the tool's rules file at `rules/core.md`, or copy it in as
@@ -55,3 +74,4 @@ git push -u origin main
 ```
 
 Anyone can then `git clone <repo> ~/.claude/skills/code-design` and have it active.
+# experimental-coding-skills

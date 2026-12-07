@@ -9,5 +9,5 @@ Read `workflow.md`. Every multi-step task follows its phases, scaled to the task
 do; a new system is every phase. The design is approved before the content is produced, the result is reviewed
 by an independent agent, and every finding is closed by a fix or a rebuttal on the record.
 
-For code, the `code-design` skill adds what the Design phase contains (`rules/design.md` there) and the
+For code, the `code-design` skill adds what the Design phase contains (`../rules/design.md`) and the
 "Design first" steps.

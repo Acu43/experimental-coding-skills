@@ -23,8 +23,9 @@ LINK = re.compile(r"\]\((?!https?:|mailto:)([^)#]*)(#[^)]*)?\)")
 CODE_FENCE = re.compile(r"^```")
 
 def docs(root: Path) -> list[Path]:
-    """Every markdown file that ships: the root entry points and the rules."""
-    return sorted(p for p in root.glob("*.md")) + sorted(root.glob("rules/*.md"))
+    """Every markdown file that ships: the root entry points, the rules and the skill folders."""
+    return sorted(p for p in root.glob("*.md")) + sorted(root.glob("rules/*.md")) + sorted(
+        p for folder in ("workflow", "review", "claude") for p in root.glob(f"{folder}/**/*.md"))
 
 def strip_code(lines: list[str]) -> list[str]:
     """Blank out fenced code blocks so their contents are never parsed as markdown."""

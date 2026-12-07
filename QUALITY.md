@@ -13,7 +13,7 @@ not depend on attention at all. The later in that list, the more it can be trust
 
 ### 1. The global instructions — change the default
 
-- **Where:** `~/.claude/CLAUDE.md` (on this machine; not in this repository).
+- **Where:** [`claude/CLAUDE.md`](claude/CLAUDE.md), linked as `~/.claude/CLAUDE.md`.
 - **Why:** it is the only text guaranteed to be in context in every session, in every project, before anything
   else happens. A skill is loaded only if the agent decides to load it; this decides that it will.
 - **What it does:** says "never median", sends multi-step work through the `agent-workflow` phases, and lists
@@ -61,7 +61,7 @@ not depend on attention at all. The later in that list, the more it can be trust
 ### 6. Independent review — someone who does not share the author's assumptions
 
 - **Where:** [`rules/review.md`](rules/review.md) (the seven passes), the `quality-review` skill
-  ([`review/SKILL.md`](review/SKILL.md)), and the `quality-reviewer` agent (`~/.claude/agents/quality-reviewer.md`).
+  ([`review/SKILL.md`](review/SKILL.md)), and the `quality-reviewer` agent ([`claude/agents/quality-reviewer.md`](claude/agents/quality-reviewer.md)).
 - **Why:** an author reviews through the same assumptions that produced the code, so a self-review mostly
   confirms. A fresh context, ideally a different model, reading the tree before the code and the headers before
   the bodies, finds what the author cannot see. Separate passes keep one lens from crowding out the others, and
@@ -74,7 +74,7 @@ not depend on attention at all. The later in that list, the more it can be trust
 
 ### 7. The quality gate — the agent cannot stop while the checks are red
 
-- **Where:** [`hooks/quality-gate.sh`](hooks/quality-gate.sh), linked as `~/.claude/hooks/quality-gate.sh` and
+- **Where:** [`claude/hooks/quality-gate.sh`](claude/hooks/quality-gate.sh), linked as `~/.claude/hooks/quality-gate.sh` and
   registered as a `Stop` hook in `~/.claude/settings.json`. A project opts in with an executable
   `.claude/quality-gate` at its root (this repository's own runs the rule check and builds and tests both
   examples).

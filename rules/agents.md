@@ -1,7 +1,7 @@
 # Agent workflow for code
 
 The workflow itself — phases, who approves each, independent review, apply, failure modes — is general and
-lives in the `agent-workflow` skill (repository `skills-workflow`, file `workflow.md`). For code it means:
+lives in the `agent-workflow` skill ([`../workflow/workflow.md`](../workflow/workflow.md)). For code it means:
 
 | Phase | For code it ends with |
 | --- | --- |

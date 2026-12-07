@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 #
-# The checks this repository must pass before an agent may stop (run by hooks/quality-gate.sh).
+# The checks this repository must pass before an agent may stop (run by claude/hooks/quality-gate.sh).
 # Exits 0 only when every check passes. Build output and the Go cache stay in .build/ (gitignored).
 
 cd "$(git rev-parse --show-toplevel)"
